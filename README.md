@@ -3,8 +3,8 @@
 Word Search page + API: pick a world (Star Trek, Star Wars, Marvel, the Arrowverse) and a level,
 and get a word search whose words are that world's best-known names. Solve it on the page (drag
 across a word, or tap its first letter and then its last), print it, or ask for the answers. Java
-app (Spring Boot, port 8089). New 2026-12-14: in Forgejo, CI and cluster-build's composite build;
-not deployed yet (no launchd daemon, and not in `deploy-all.sh` or the monitoring until it is).
+app (Spring Boot, port 8089). New 2026-12-14: in Forgejo, CI and cluster-build's composite build,
+and under launchd on defiant (`com.lantz.word-search`, `~/ai-env/word-search`) the same day.
 
 ## Where the words come from
 
@@ -74,9 +74,10 @@ The rest is `word-search.*`, each explained in the file.
 cd frontend && npm run dev                                          # the page alone, on :5178
 ```
 
-`run.sh`, `restart.sh`, `deploy.sh` and `deploy/com.lantz.word-search.plist` are Poster Maker's
-with the names changed (`cluster-build/ops/activate.sh` and `smoke.sh` know the service); they have
-not been run. The first deploy needs the daemon installed once, as the plist's comment says.
+`./deploy.sh` checks, builds and hands the jar to `cluster-build/ops/activate.sh`, which keeps the
+previous releases, restarts the daemon and runs `smoke.sh word-search` (a failure rolls back);
+`./restart.sh` restarts it. Installing the daemon is in the plist's comment
+(`deploy/com.lantz.word-search.plist`).
 
 ## Not done
 
