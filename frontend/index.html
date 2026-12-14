@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word Search</title>
+  <!-- Spock's typefaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🔎</div>
+  <div>
+    <div class="header-title">Word Search</div>
+    <div class="header-sub">Puzzles from the worlds in the library</div>
+  </div>
+</div>
+
+<div class="body">
+  <div id="error-box" class="error-box hidden"></div>
+
+  <!-- ── Choosing a puzzle ── -->
+  <div id="panel-form">
+    <h1 class="question">Pick a world</h1>
+    <p class="lead">
+      Each puzzle hides names from that world: its people, places, ships and peoples. Solve it
+      here or print it.
+    </p>
+    <div class="choices" id="topics"></div>
+
+    <div class="field-label">How hard?</div>
+    <div class="choices" id="levels"></div>
+    <div class="hint" id="level-hint"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-make">Make a puzzle</button>
+    </div>
+  </div>
+
+  <!-- ── A puzzle ── -->
+  <div id="panel-puzzle" class="hidden">
+    <h1 class="question" id="puzzle-title"></h1>
+    <div class="hint" id="status"></div>
+    <div class="card">
+      <div class="grid" id="grid"></div>
+    </div>
+    <ul class="words" id="words"></ul>
+    <div class="action-row">
+      <button type="button" class="btn" id="btn-new">New puzzle</button>
+      <button type="button" class="btn-outline" id="btn-print">Print</button>
+      <button type="button" class="btn-outline" id="btn-answers">Show answers</button>
+      <button type="button" class="btn-outline" id="btn-change">Change topic</button>
+    </div>
+    <div class="hint" id="how">Drag across a word, or tap its first letter and then its last.</div>
+  </div>
+
+</div><!-- /.body -->
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
