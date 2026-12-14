@@ -1,10 +1,14 @@
 # word-search
 
+![A Star Trek puzzle at the Medium level, eight of its twelve words found, each in its own colour; some run backwards](docs/puzzle.jpg)
+
 Word Search page + API: pick a world (Star Trek, Star Wars, Marvel, the Arrowverse) and a level,
 and get a word search whose words are that world's best-known names. Solve it on the page (drag
 across a word, or tap its first letter and then its last), print it, or ask for the answers. Java
 app (Spring Boot, port 8089). New 2026-12-14: in Forgejo, CI and cluster-build's composite build,
 and under launchd on defiant (`com.lantz.word-search`, `~/ai-env/word-search`) the same day.
+
+![Choosing a puzzle: a world (Star Trek, Star Wars, Marvel, Arrowverse) and how hard](docs/choose.jpg)
 
 ## Where the words come from
 
