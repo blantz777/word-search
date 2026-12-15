@@ -125,10 +125,40 @@ input.other { margin-top: 12px; }
 [data-tint="6"] { --tint: #f8d0e0; --tint-ink: #a02c62; }
 [data-tint="7"] { --tint: #dcdcdc; --tint-ink: #4a4a4a; }
 
+/* ── The last word found ── */
+.done {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: #e6f3df; border: 1px solid #8fc07f; color: #24591d;
+  border-radius: 14px; padding: 14px 16px; margin: 0 0 16px;
+  animation: arrive .45s cubic-bezier(.2,1.4,.4,1);
+}
+.done-emoji { font-size: 34px; line-height: 1; }
+.done-text  { flex: 1; min-width: 150px; }
+.done-title { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.done-sub   { font-size: 14px; margin-top: 2px; }
+.done .btn  { margin-left: 0; }
+.grid.won .cell.found { animation: cheer .6s ease-in-out 2; }
+.confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.confetti i {
+  position: absolute; top: -16px; width: 9px; height: 15px; border-radius: 2px;
+  background: var(--tint-ink); opacity: 0; animation: fall linear forwards;
+}
+@keyframes arrive { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes cheer  { 50% { transform: scale(1.18); } }
+@keyframes fall {
+  0%   { opacity: 1; transform: translateY(0) rotate(0); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(105vh) rotate(720deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .done, .grid.won .cell.found { animation: none; }
+}
+
 /* ── On paper: the puzzle and its words, unsolved ── */
 @media print {
   body { background: #fff; }
-  .header, .action-row, .error-box, #status, #how { display: none !important; }
+  .header, .action-row, .error-box, #status, #how, #done, .confetti { display: none !important; }
   .card { border: none; box-shadow: none; padding: 0; }
   .cell, .cell.found, .cell.answer, .cell.picking {
     background: #fff !important; color: #000 !important; text-decoration: none; border: 1px solid #bbb; border-radius: 0;

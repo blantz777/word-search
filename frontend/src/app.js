@@ -98,11 +98,29 @@ function picking(squares) {
   for (const at of squares) square(at).classList.add('picking')
 }
 
+/** How many pieces of paper fall when a puzzle is finished. */
+export const PIECES = 60
+
 function status() {
   const all = puzzle.words.length
-  el('status').textContent = found.size === all
-    ? `You found all ${all}. Well done!`
-    : `Puzzle ${puzzle.seed} · ${found.size} of ${all} found`
+  el('status').textContent = `Puzzle ${puzzle.seed} · ${found.size} of ${all} found`
+}
+
+/** The last word is found: says so above the grid and drops paper over the page. */
+function finished() {
+  el('done-sub').textContent = `All ${puzzle.words.length} words. Well done!`
+  el('done').classList.remove('hidden')
+  el('grid').classList.add('won')
+  // Spread by the piece's number, not by chance: across the page, in the words' colours, a few at a time.
+  el('confetti').innerHTML = Array.from({ length: PIECES }, (_, i) =>
+    `<i data-tint="${i % TINTS}" style="left:${(i * 37) % 100}%;animation-delay:${(i % 12) * 70}ms;animation-duration:${1800 + (i % 7) * 220}ms"></i>`).join('')
+}
+
+/** A new puzzle, or none: nothing is finished. */
+function unfinished() {
+  el('done').classList.add('hidden')
+  el('grid').classList.remove('won')
+  el('confetti').innerHTML = ''
 }
 
 function renderPuzzle() {
@@ -135,6 +153,7 @@ function guess(a, b) {
     mark.dataset.tint = tint
   }
   status()
+  if (found.size === puzzle.words.length) finished()
 }
 
 function down(e) {
@@ -200,12 +219,14 @@ async function load(seed) {
   }
   found = new Set()
   cancel()
+  unfinished()
   renderPuzzle()
   show('puzzle')
   history.replaceState(null, '', `?topic=${puzzle.topic}&level=${puzzle.level}&seed=${puzzle.seed}`)
 }
 
 function change() {
+  unfinished()
   show('form')
   history.replaceState(null, '', location.pathname)
 }
@@ -215,6 +236,7 @@ export async function start() {
   el('levels').addEventListener('click', e => choose(e, id => { level = id }))
   el('btn-make').addEventListener('click', () => load())
   el('btn-new').addEventListener('click', () => load())
+  el('btn-again').addEventListener('click', () => load())
   el('btn-print').addEventListener('click', () => window.print())
   el('btn-answers').addEventListener('click', answers)
   el('btn-change').addEventListener('click', change)

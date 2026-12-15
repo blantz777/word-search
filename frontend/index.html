@@ -47,6 +47,14 @@
   <div id="panel-puzzle" class="hidden">
     <h1 class="question" id="puzzle-title"></h1>
     <div class="hint" id="status"></div>
+    <div id="done" class="done hidden" role="status">
+      <span class="done-emoji">🎉</span>
+      <div class="done-text">
+        <div class="done-title">You found them all!</div>
+        <div class="done-sub" id="done-sub"></div>
+      </div>
+      <button type="button" class="btn" id="btn-again">Another puzzle</button>
+    </div>
     <div class="card">
       <div class="grid" id="grid"></div>
     </div>
@@ -61,6 +69,9 @@
   </div>
 
 </div><!-- /.body -->
+
+<!-- Paper falling over the page when the last word is found -->
+<div id="confetti" class="confetti" aria-hidden="true"></div>
 
 <script type="module" src="/src/main.js"></script>
 </body>
