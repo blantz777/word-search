@@ -17,14 +17,14 @@ and under launchd on defiant (`com.lantz.word-search`, `~/ai-env/word-search`) t
 Nothing is written by a model. The words are article titles from the RAG collection in Qdrant
 (`documents`, the alias of `documents_v3`, filled by ingest-watcher):
 
-1. **The biggest articles** (`QdrantClient.biggestArticles`): a facet on `path` among one
+1. **The biggest articles** (app-commons' `Library.biggestArticles`): a facet on `path` among one
    `source`'s chunks gives the articles with the most chunks, biggest first. A long article is a
    well-known subject, so the order is "best known first". About 0.1 s.
 2. **Titles into words** (`Titles`): the file name without its extension, a `_Legends` ending or
    an `(Earth-616)` bracket; no lists, timelines, episodes, films or books, no digits, at most
    three parts and 4 to 14 letters. "Deanna Troi" is shown in the list and lies in the grid as
    `DEANNATROI`.
-3. **No real people or episodes** (`QdrantClient.firstChunks`): an article whose first chunk has
+3. **No real people or episodes** (`Library.firstChunks`): an article whose first chunk has
    one of `word-search.real-world-markers` (`birthday:`, `Original airdate`, ...) is left out.
    This is the slow question: `chunk_index` has no payload index, so Qdrant reads every chunk of
    the articles asked about (1 to 15 s per topic, more on a cold NAS).

@@ -10,6 +10,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.lantz.appcommons.Library;
 import java.io.IOException;
 import java.time.Clock;
 import java.time.Duration;
@@ -40,7 +41,7 @@ class WordListsTest {
           "memory-alpha/Spock.md", "# Spock\n\nspecies: Vulcan",
           "memory-alpha/Rick Berman.md", "# Rick Berman\n\nbirthday: 25 December 1945");
 
-  private final QdrantClient qdrant = mock(QdrantClient.class);
+  private final Library qdrant = mock(Library.class);
   private final AtomicReference<Instant> now =
       new AtomicReference<>(Instant.parse("2026-12-14T12:00:00Z"));
   private final Clock clock =
@@ -69,6 +70,8 @@ class WordListsTest {
   private void qdrantAnswers() throws Exception {
     when(qdrant.biggestArticles("memory-alpha", 50)).thenReturn(PATHS);
     when(qdrant.firstChunks(any())).thenReturn(STARTS);
+    // The library's own filter, over the first chunks given above.
+    when(qdrant.without(any(), any())).thenCallRealMethod();
   }
 
   @Test

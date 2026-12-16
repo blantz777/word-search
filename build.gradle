@@ -24,14 +24,13 @@ configurations.all {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-    // Boot 4 defaults to Jackson 3; QdrantClient uses the Jackson 2 ObjectMapper.
+    implementation 'com.lantz:app-commons:1.0.0-SNAPSHOT'    // Library (the articles in Qdrant), ArticleTitles
+    // Boot 4 defaults to Jackson 3; our code and app-commons use the Jackson 2 ObjectMapper.
     // This module plus spring.http.converters.preferred-json-mapper=jackson2 keeps Spring MVC on
     // Jackson 2 (build-logic README, "Spring Boot 4 and Jackson").
     implementation 'org.springframework.boot:spring-boot-jackson2'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testImplementation 'org.wiremock:wiremock-standalone:3.0.1'
-    testImplementation testFixtures('com.lantz:app-commons:1.0.0-SNAPSHOT')    // TestNet (the apps' shared test helpers)
 }
 
 appConventions {

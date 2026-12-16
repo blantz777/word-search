@@ -1,5 +1,6 @@
 package com.lantz.wordsearch;
 
+import com.lantz.appcommons.Library;
 import com.lantz.wordsearch.WordSearchProperties.Topic;
 import java.io.IOException;
 import java.time.Clock;
@@ -33,7 +34,7 @@ public class WordLists {
 
   private static final Logger LOG = LoggerFactory.getLogger(WordLists.class);
 
-  private final QdrantClient qdrant;
+  private final Library qdrant;
   private final WordSearchProperties props;
   private final Clock clock;
   private final Executor background;
@@ -44,12 +45,12 @@ public class WordLists {
   private record Kept(List<Word> words, Instant at) {}
 
   @Autowired
-  public WordLists(final QdrantClient qdrant, final WordSearchProperties props) {
+  public WordLists(final Library qdrant, final WordSearchProperties props) {
     this(qdrant, props, Clock.systemUTC(), Executors.newVirtualThreadPerTaskExecutor());
   }
 
   WordLists(
-      final QdrantClient qdrant,
+      final Library qdrant,
       final WordSearchProperties props,
       final Clock clock,
       final Executor background) {
@@ -125,14 +126,10 @@ public class WordLists {
         candidates.add(word.get());
       }
     }
-    final Map<String, String> starts =
-        props.realWorldMarkers().isEmpty() ? Map.of() : qdrant.firstChunks(good);
+    final Set<String> inWorld = new HashSet<>(qdrant.without(good, props.realWorldMarkers()));
     final List<Word> words = new ArrayList<>();
     for (int i = 0; i < good.size(); i++) {
-      final String start = starts.getOrDefault(good.get(i), "");
-      if (props.realWorldMarkers().stream().noneMatch(start::contains)) {
-        words.add(candidates.get(i));
-      }
+      if (inWorld.contains(good.get(i))) words.add(candidates.get(i));
     }
     LOG.info("{}: {} words from {} articles", topic.id(), words.size(), paths.size());
     return List.copyOf(words);
