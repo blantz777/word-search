@@ -15,7 +15,7 @@ and under launchd on defiant (`com.lantz.word-search`, `~/ai-env/word-search`) t
 ## Where the words come from
 
 Nothing is written by a model. The words are article titles from the RAG collection in Qdrant
-(`documents`, the alias of `documents_v3`, filled by ingest-watcher):
+(`documents`, the alias of `documents_v4`, filled by ingest-watcher):
 
 1. **The biggest articles** (app-commons' `Library.biggestArticles`): a facet on `path` among one
    `source`'s chunks gives the articles with the most chunks, biggest first. A long article is a
