@@ -91,3 +91,7 @@ previous releases, restarts the daemon and runs `smoke.sh word-search` (a failur
   model (rag-common's `QdrantSearcher`) and a search grouped by article.
 - A payload index on `chunk_index` would make step 3 fast; it is a change to the shared
   collection, so it was left alone.
+
+## Licence
+
+This project is licensed under the GNU General Public License, version 3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).

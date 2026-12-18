@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Brian Lantz
+
 // Word Search's page: pick a topic and a level, then solve the puzzle (drag across a word, or tap
 // its first and last letters), print it, or ask for the answers. A puzzle's address (topic, level,
 // seed) brings the same puzzle back.
