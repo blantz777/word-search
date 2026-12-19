@@ -6,7 +6,7 @@ Word Search page + API: pick a world (Star Trek, Star Wars, Marvel, the Arrowver
 and get a word search whose words are that world's best-known names. Solve it on the page (drag
 across a word, or tap its first letter and then its last), print it, or ask for the answers. Java
 app (Spring Boot, port 8089). New 2026-12-14: in Forgejo, CI and cluster-build's composite build,
-and under launchd on defiant (`com.lantz.word-search`, `~/ai-env/word-search`) the same day.
+and under launchd on defiant (`com.lantz.word-search`) the same day; a container on `mini1` since 2026-12-17.
 
 **Try it: [www.blantz.net/wordsearch](https://www.blantz.net/wordsearch/)**
 
@@ -80,10 +80,7 @@ The rest is `word-search.*`, each explained in the file.
 cd frontend && npm run dev                                          # the page alone, on :5178
 ```
 
-`./deploy.sh` checks, builds and hands the jar to `cluster-build/ops/activate.sh`, which keeps the
-previous releases, restarts the daemon and runs `smoke.sh word-search` (a failure rolls back);
-`./restart.sh` restarts it. Installing the daemon is in the plist's comment
-(`deploy/com.lantz.word-search.plist`).
+A container on `mini1` since 2026-12-17 (cluster-build#56): `cluster-build/ops/container-deploy.sh word-search` checks, builds the image if it isn't in the registry, starts it and smoke-tests it (`smoke.sh word-search`); `--rollback` goes back one image, `--list` shows them. The stack is `cluster-build/ops/containers/mini1/word-search/compose.yml`. The original on defiant is stopped; its `deploy.sh`, `restart.sh` and `deploy/` plist stay only until the week-later clean-up, and `deploy.sh` no longer works.
 
 ## Not done
 
