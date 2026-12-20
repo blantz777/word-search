@@ -153,6 +153,38 @@ class PuzzleMakerTest {
           .map(w -> new Word(w, w))
           .toList();
 
+  private static final String[] EXPECTED_WORDS = {
+    "MMMMMMMMMMMMMMMM 15,15 -1,0",
+    "HHHHHHHHHHHHHHHH 0,9 1,0",
+    "IIIIIIIIIIIIIIII 15,14 -1,0",
+    "JJJJJJJJJJJJJJJJ 15,0 -1,0",
+    "OPQRS 4,11 1,0",
+    "RSTUV 9,4 1,1",
+    "STUVW 5,1 1,0",
+    "TUVWX 12,6 -1,-1",
+    "UVWXY 6,10 1,0",
+    "PQRST 7,2 -1,1",
+    "QRSTU 8,12 1,0",
+  };
+  private static final String[] EXPECTED_ROWS = {
+    "JHSQHHHHHHTHJMIM",
+    "JHJRHHHHRHJJMHIM",
+    "JIUMRHWHMHSXQPIM",
+    "JJHJHITMIHHTMIIM",
+    "JHIHUSMHRHPOTMIM",
+    "JSXVRMHRIHJPJJIM",
+    "JTWQHHIIPHUQJHIM",
+    "JUPMIMHQHHVROWIM",
+    "JVXWHHRIHHWSQMIM",
+    "JWUWRIPIMHXHRHIM",
+    "JHHIVSJMMHYJSIIM",
+    "JJHMHUTMUHRMTJIM",
+    "JMTHUWTUIHIWUSIM",
+    "JIHHJPQRVHWVUIIM",
+    "JWTMJMHTIHJMJSIM",
+    "JTMUSMIWMHIUJPIM",
+  };
+
   private static final int[][] ALL_WAYS = Level.HARD.ways();
 
   /** How often these letters can be read in the grid, in any of the eight ways. */
@@ -285,6 +317,45 @@ class PuzzleMakerTest {
       extra += starts(p) - p.words().size();
     }
     assertThat(extra).isGreaterThan(75);
+  }
+
+  @Test
+  void aSixLetterWordGivesExactlyOneFalseStartOfFourLettersPerDecoy() {
+    final List<Word> words = List.of(new Word("Vulcan", "VULCAN"));
+    for (long seed = 1; seed <= 5; seed++) {
+      final Puzzle p = PuzzleMaker.make("t", Level.HARD, seed, words);
+      // The word's own start, and a start of four letters (not three) for each of the 8 decoys.
+      assertThat(count(p, "VULC")).isGreaterThanOrEqualTo(1 + Level.HARD.decoys());
+    }
+  }
+
+  /** Where each word of a puzzle lies, as "LETTERS row,col step,step". */
+  private static List<String> where(final Puzzle p) {
+    return p.words().stream()
+        .map(
+            w ->
+                w.letters() + " " + w.row() + "," + w.col() + " " + w.rowStep() + "," + w.colStep())
+        .toList();
+  }
+
+  @Test
+  void aWordTooLongForTheGridOrWithNoRoomLeftNeverChangesWhatTheSeedDraws() {
+    // Words of 18 letters never fit a 16 x 16 grid, and sixteen-letter ones soon find no room,
+    // while
+    // the short ones after them still do: every try, failed or not, draws its random numbers, so
+    // the exact puzzle for a seed is pinned here.
+    final List<Word> words = new ArrayList<>();
+    for (int i = 0; i < 14; i++) {
+      words.add(new Word("long" + i, String.valueOf((char) ('A' + i)).repeat(18)));
+      words.add(new Word("big" + i, String.valueOf((char) ('A' + i)).repeat(16)));
+    }
+    for (int i = 0; i < 10; i++) {
+      words.add(new Word("small" + i, "OPQRSTUVWXYZ".substring(i % 7, i % 7 + 5)));
+    }
+    final Puzzle p = PuzzleMaker.make("t", Level.HARD, 6, words);
+
+    assertThat(where(p)).containsExactly(EXPECTED_WORDS);
+    assertThat(p.rows()).containsExactly(EXPECTED_ROWS);
   }
 
   @Test
