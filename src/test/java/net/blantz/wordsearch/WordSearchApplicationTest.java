@@ -13,11 +13,11 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.wordsearch;
+package net.blantz.wordsearch;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.lantz.wordsearch.WordSearchProperties.Topic;
+import net.blantz.wordsearch.WordSearchProperties.Topic;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

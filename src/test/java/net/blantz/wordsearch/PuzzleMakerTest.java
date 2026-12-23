@@ -13,14 +13,14 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.wordsearch;
+package net.blantz.wordsearch;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.lantz.wordsearch.Puzzle.Placed;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
+import net.blantz.wordsearch.Puzzle.Placed;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;

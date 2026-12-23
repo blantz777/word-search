@@ -13,10 +13,8 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.wordsearch;
+package net.blantz.wordsearch;
 
-import com.lantz.appcommons.Library;
-import com.lantz.wordsearch.WordSearchProperties.Topic;
 import java.io.IOException;
 import java.time.Clock;
 import java.time.Duration;
@@ -32,6 +30,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import net.blantz.appcommons.Library;
+import net.blantz.wordsearch.WordSearchProperties.Topic;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

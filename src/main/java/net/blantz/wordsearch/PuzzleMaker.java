@@ -13,9 +13,8 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.wordsearch;
+package net.blantz.wordsearch;
 
-import com.lantz.wordsearch.Puzzle.Placed;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -23,6 +22,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.stream.Collectors;
+import net.blantz.wordsearch.Puzzle.Placed;
 
 /** Hides words in a grid. The same words, level and seed always make the same puzzle. */
 public final class PuzzleMaker {

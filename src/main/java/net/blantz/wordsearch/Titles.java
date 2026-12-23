@@ -13,13 +13,13 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.wordsearch;
+package net.blantz.wordsearch;
 
-import com.lantz.appcommons.ArticleTitles;
 import java.text.Normalizer;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
+import net.blantz.appcommons.ArticleTitles;
 
 /** Turns an article's path in the collection into a word to find, or into nothing. */
 public final class Titles {

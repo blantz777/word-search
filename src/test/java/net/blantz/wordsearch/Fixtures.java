@@ -13,10 +13,10 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.wordsearch;
+package net.blantz.wordsearch;
 
-import com.lantz.wordsearch.WordSearchProperties.Topic;
 import java.util.List;
+import net.blantz.wordsearch.WordSearchProperties.Topic;
 
 /** Settings and topics for tests. */
 final class Fixtures {

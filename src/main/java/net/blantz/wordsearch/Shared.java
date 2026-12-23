@@ -13,16 +13,24 @@
  * You should have received a copy of the GNU General Public License along with
  * this program. If not, see <https://www.gnu.org/licenses/>.
  */
-package com.lantz.wordsearch;
+package net.blantz.wordsearch;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import java.time.Duration;
+import net.blantz.appcommons.Library;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-import org.junit.jupiter.api.Test;
+/** What this app takes from app-commons, made with its own settings. */
+@Configuration
+public class Shared {
 
-class SharedTest {
-
-  @Test
-  void theLibraryIsMadeFromTheSettings() {
-    assertThat(new Shared().library(Fixtures.props("http://localhost:6333", "key"))).isNotNull();
+  /** The articles the words come from: Qdrant, read over REST. */
+  @Bean
+  public Library library(final WordSearchProperties props) {
+    return new Library(
+        props.qdrantUrl(),
+        props.qdrantApiKey(),
+        props.collection(),
+        Duration.ofSeconds(props.timeoutSeconds()));
   }
 }
