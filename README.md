@@ -6,7 +6,7 @@ Word Search page + API: pick a world (Star Trek, Star Wars, Marvel, the Arrowver
 and get a word search whose words are that world's best-known names. Solve it on the page (drag
 across a word, or tap its first letter and then its last), print it, or ask for the answers. Java
 app (Spring Boot, port 8089). New 2026-12-14: in Forgejo, CI and cluster-build's composite build,
-and under launchd on defiant (`com.lantz.word-search`) the same day; a container on `mini1` since 2026-12-17.
+and under launchd on defiant (`net.blantz.word-search`) the same day; a container on `mini1` since 2026-12-17.
 
 **Try it: [www.blantz.net/wordsearch](https://www.blantz.net/wordsearch/)**
 

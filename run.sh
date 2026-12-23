@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Brian Lantz
 
 # Starts the Word Search in the foreground (launchd supervises it:
-# deploy/com.lantz.word-search.plist). Runs the jar next to this script (deployed: ~/ai-env/word-search)
+# deploy/net.blantz.word-search.plist). Runs the jar next to this script (deployed: ~/ai-env/word-search)
 # or build/libs (dev).
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

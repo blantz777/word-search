@@ -8,16 +8,16 @@
 
   Install (once):
     mkdir -p ~/ai-env/word-search && ~/git/ai/word-search/deploy.sh    (or copy the jar + run.sh there by hand)
-    sudo cp ~/git/ai/word-search/deploy/com.lantz.word-search.plist /Library/LaunchDaemons/
-    sudo chown root:wheel /Library/LaunchDaemons/com.lantz.word-search.plist
-    sudo chmod 644 /Library/LaunchDaemons/com.lantz.word-search.plist
-    sudo launchctl bootstrap system /Library/LaunchDaemons/com.lantz.word-search.plist
-  Restart: ~/git/ai/word-search/restart.sh   Stop / uninstall: sudo launchctl bootout system/com.lantz.word-search
+    sudo cp ~/git/ai/word-search/deploy/net.blantz.word-search.plist /Library/LaunchDaemons/
+    sudo chown root:wheel /Library/LaunchDaemons/net.blantz.word-search.plist
+    sudo chmod 644 /Library/LaunchDaemons/net.blantz.word-search.plist
+    sudo launchctl bootstrap system /Library/LaunchDaemons/net.blantz.word-search.plist
+  Restart: ~/git/ai/word-search/restart.sh   Stop / uninstall: sudo launchctl bootout system/net.blantz.word-search
 -->
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.lantz.word-search</string>
+  <string>net.blantz.word-search</string>
 
   <key>UserName</key>
   <string>brian</string>
