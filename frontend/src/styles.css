@@ -137,6 +137,8 @@ input.other { margin-top: 12px; }
 .done-title { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 600; line-height: 1.2; }
 .done-sub   { font-size: 14px; margin-top: 2px; }
 .done .btn  { margin-left: 0; }
+/* The one at the foot sits between the words and the buttons */
+#done-foot  { margin: 16px 0 0; }
 .grid.won .cell.found { animation: cheer .6s ease-in-out 2; }
 .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
 .confetti i {
@@ -158,7 +160,7 @@ input.other { margin-top: 12px; }
 /* ── On paper: the puzzle and its words, unsolved ── */
 @media print {
   body { background: #fff; }
-  .header, .action-row, .error-box, #status, #how, #done, .confetti { display: none !important; }
+  .header, .action-row, .error-box, #status, #how, .done, .confetti { display: none !important; }
   .card { border: none; box-shadow: none; padding: 0; }
   .cell, .cell.found, .cell.answer, .cell.picking {
     background: #fff !important; color: #000 !important; text-decoration: none; border: 1px solid #bbb; border-radius: 0;

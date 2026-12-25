@@ -109,10 +109,15 @@ function status() {
   el('status').textContent = `Puzzle ${puzzle.seed} · ${found.size} of ${all} found`
 }
 
-/** The last word is found: says so above the grid and drops paper over the page. */
+/** Where a finished puzzle is told: above the grid, and again below the words, over the buttons. */
+const DONE = ['done', 'done-foot']
+
+/** The last word is found: says so above the grid and over the buttons, and drops paper over the page. */
 function finished() {
-  el('done-sub').textContent = `All ${puzzle.words.length} words. Well done!`
-  el('done').classList.remove('hidden')
+  for (const id of DONE) {
+    el(`${id}-sub`).textContent = `All ${puzzle.words.length} words. Well done!`
+    el(id).classList.remove('hidden')
+  }
   el('grid').classList.add('won')
   // Spread by the piece's number, not by chance: across the page, in the words' colours, a few at a time.
   el('confetti').innerHTML = Array.from({ length: PIECES }, (_, i) =>
@@ -121,7 +126,7 @@ function finished() {
 
 /** A new puzzle, or none: nothing is finished. */
 function unfinished() {
-  el('done').classList.add('hidden')
+  for (const id of DONE) el(id).classList.add('hidden')
   el('grid').classList.remove('won')
   el('confetti').innerHTML = ''
 }
